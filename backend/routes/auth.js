@@ -74,7 +74,7 @@ router.post('/register', async (req, res) => {
       data: { token, user }
     });
   } catch (error) {
-    console.error('Registration error:', error.message);
+    console.error('Registration error:', error.code, error.message, error.stack);
     return res.status(500).json({
       message: 'Unable to create account. Please try again.'
     });
